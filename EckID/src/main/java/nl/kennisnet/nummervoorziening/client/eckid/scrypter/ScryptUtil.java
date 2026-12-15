@@ -15,13 +15,12 @@
  */
 package nl.kennisnet.nummervoorziening.client.eckid.scrypter;
 
-import com.lambdaworks.crypto.SCrypt;
-import jakarta.xml.bind.DatatypeConverter;
+import org.bouncycastle.crypto.generators.SCrypt;
+import org.bouncycastle.util.encoders.Hex;
 
 import java.nio.charset.StandardCharsets;
-import java.security.GeneralSecurityException;
-
-import static com.lambdaworks.codec.Base64.decode;
+import java.util.Base64;
+import java.util.Locale;
 
 /**
  * Util that helps to work with hashes.
@@ -50,10 +49,10 @@ public class ScryptUtil {
      * @return hashed string in hex format.
      */
     public String generateHexHash(String input) {
-        // The input should contain at least one characters
+        // The input should contain at least one character
         if (input != null && input.trim().length() > 1) {
             byte[] derived = scrypt(firstLevelSalt, input, Constants.N, Constants.r, Constants.p);
-            return DatatypeConverter.printHexBinary(derived).toLowerCase();
+            return Hex.toHexString(derived);
         } else {
             throw new IllegalArgumentException("The supplied input doesn't contain at least one character.");
         }
@@ -65,7 +64,7 @@ public class ScryptUtil {
      * @param salt the salt to set
      */
     private void setSalt(String salt) {
-        if (salt == null || salt.trim().length() < 1) {
+        if (salt == null || salt.trim().isEmpty()) {
             throw new IllegalArgumentException("The first level salt is not set properly.");
         }
         firstLevelSalt = salt;
@@ -83,12 +82,8 @@ public class ScryptUtil {
      * @return scrypted hash.
      */
     private static byte[] scrypt(String saltString, String passwd, int N, int r, int p) {
-        try {
-            char[] saltChar = saltString.toCharArray();
-            byte[] salt = decode(saltChar);
-            return SCrypt.scrypt(passwd.toLowerCase().getBytes(StandardCharsets.UTF_8), salt, N, r, p, 32);
-        } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("JVM doesn't support SHA1PRNG or HMAC_SHA256?", e);
-        }
+        byte[] salt = Base64.getDecoder().decode(saltString);
+        return SCrypt.generate(passwd.toLowerCase(Locale.ROOT).getBytes(StandardCharsets.UTF_8), salt, N, r, p, 32);
     }
+
 }

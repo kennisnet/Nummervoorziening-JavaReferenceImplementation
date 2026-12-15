@@ -37,7 +37,7 @@ public class PingOperationTest extends AbstractUnitTest {
      */
     @Test
     public void testGettingApplicationVersion() {
-        String expectedVersion = "2.0";
+        String expectedVersion = "2.3.1";
 
         String applicationVersion = eckIdServiceUtil.getApplicationVersion();
         assertTrue(applicationVersion.startsWith(expectedVersion), "Version of Web Service is different from intended version");

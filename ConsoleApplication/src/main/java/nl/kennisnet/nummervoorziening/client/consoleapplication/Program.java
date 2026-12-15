@@ -32,7 +32,7 @@ import java.util.Map;
  */
 public class Program {
 
-    private static final String WEB_SERVICE_APPLICATION_VERSION = "2.0";
+    private static final String WEB_SERVICE_APPLICATION_VERSION = "2.3.1";
 
     private static final int BATCH_RETRIEVE_ATTEMPTS_COUNT = 10;
 
@@ -51,7 +51,7 @@ public class Program {
      *
      * @param args Command line arguments to the program. Not Used.
      */
-    public static void main(String[] args) throws GeneralSecurityException, InterruptedException, IOException {
+    static void main(String[] args) throws GeneralSecurityException, InterruptedException, IOException {
         System.out.println("Current server information:");
         eckIDServiceUtil = EckIDServiceUtil.EckIDServiceUtilFromConfigFile();
 
@@ -93,9 +93,9 @@ public class Program {
 
             // Retrieve an EckID
             System.out.println("\nRetrieving EckID for first active sector and first active chain:");
-            String chainGuid = activeChains.get(0).getId();
+            String chainGuid = activeChains.getFirst().getId();
             System.out.println("Chain Guid:\t\t\t" + chainGuid);
-            String sectorGuid = activeSectors.get(0).getId();
+            String sectorGuid = activeSectors.getFirst().getId();
             System.out.println("Sector Guid:\t\t\t" + sectorGuid);
 
             // Execute a number of valid tests

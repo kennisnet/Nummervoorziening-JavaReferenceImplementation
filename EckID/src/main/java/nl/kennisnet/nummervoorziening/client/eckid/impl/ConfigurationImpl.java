@@ -26,6 +26,8 @@ import java.util.Properties;
  */
 public class ConfigurationImpl implements Configuration {
 
+    private static final String DEV_PROPERTIES_FILE_NAME = "config-dev.properties";
+
     private static final String PROPERTIES_FILE_NAME = "config.properties";
 
     private static final String PARENT_DIRECTORY_NAME = "JavaReferenceImplementation";
@@ -47,7 +49,12 @@ public class ConfigurationImpl implements Configuration {
                 PARENT_DIRECTORY_NAME.length());
         }
 
-        try (InputStream inputStream = new FileInputStream(parentPath + File.separator + PROPERTIES_FILE_NAME)) {
+        File file = new File(parentPath, DEV_PROPERTIES_FILE_NAME);
+        if (!file.exists()) {
+            file = new File(parentPath, PROPERTIES_FILE_NAME);
+        }
+
+        try (InputStream inputStream = new FileInputStream(file)) {
             properties.load(inputStream);
             // Update keystore path based on current path
             this.setCertificateKeyStorePath(parentPath + File.separator + this.getCertificateKeyStorePath());
@@ -105,6 +112,10 @@ public class ConfigurationImpl implements Configuration {
      */
     public String getFirstLevelSalt() {
         return properties.getProperty(PROPERTIES_FIRST_LEVEL_SALT);
+    }
+
+    public String getCertificateType() {
+        return properties.getProperty(PROPERTIES_CERTIFICATE_TYPE);
     }
 
     /**

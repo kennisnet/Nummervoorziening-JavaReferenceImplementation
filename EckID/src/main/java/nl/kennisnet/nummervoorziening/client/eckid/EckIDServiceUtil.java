@@ -278,7 +278,7 @@ public class EckIDServiceUtil {
             // Let's initialize our test keystore which is supplied within this project to simplify
             // running these tests on different machines. This should not be used in the actual implementation!!!
 
-            final KeyStore keyStore = KeyStore.getInstance("JKS");
+            final KeyStore keyStore = KeyStore.getInstance(configuration.getCertificateType());
             InputStream is = EckIDServiceUtil.class.getResourceAsStream(
                 configuration.getCertificateKeyStorePath()
             );

@@ -31,6 +31,8 @@ public interface Configuration {
 
     String PROPERTIES_CERTIFICATE_PASSWORD = "certificate.Password";
 
+    String PROPERTIES_CERTIFICATE_TYPE = "certificate.Type";
+
     /** Salt to be used as input for the client side first level hashing algorithm. */
     String PROPERTIES_FIRST_LEVEL_SALT = "first_level.salt";
 
@@ -66,6 +68,8 @@ public interface Configuration {
      * @return The password of the Certificate
      */
     String getCertificatePassword();
+
+    String getCertificateType();
 
     /**
      * Gets the configured first level salt.

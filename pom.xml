@@ -19,7 +19,7 @@
 
     <groupId>nl.kennisnet.nummervoorziening</groupId>
     <artifactId>nummervoorziening-java-reference-implementation</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 
     <name>Nummervoorziening - Java Reference Implementation</name>
     <packaging>pom</packaging>
@@ -39,17 +39,18 @@
         <maven.build.timestamp.format>yyyy-MM-dd</maven.build.timestamp.format>
         <timestamp>${maven.build.timestamp}</timestamp>
         <releaseTag>${project.parent.version}</releaseTag>
-        <source.level>17</source.level>
-        <build-helper-maven-plugin.version>3.2.0</build-helper-maven-plugin.version>
-        <bind-api.version>4.0.2</bind-api.version>
-        <dependency-check-maven.version>9.0.10</dependency-check-maven.version>
+        <source.level>25</source.level>
+        <bouncycastle.version>1.86</bouncycastle.version>
+        <build-helper-maven-plugin.version>3.8.0</build-helper-maven-plugin.version>
+        <dependency-check-maven.version>12.2.2</dependency-check-maven.version>
+        <jakarta.version>4.0.6</jakarta.version>
         <jaxb-impl.version>4.0.5</jaxb-impl.version>
-        <jaxws.version>4.0.2</jaxws.version>
-        <junit-jupiter-api.version>5.10.2</junit-jupiter-api.version>
-        <maven-assembly-plugin.version>2.6</maven-assembly-plugin.version>
-        <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
-        <scrypt.version>1.4.0</scrypt.version>
+        <jaxws-maven-plugin.version>4.0.5</jaxws-maven-plugin.version>
+        <junit-jupiter.version>6.0.3</junit-jupiter.version>
+        <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <rt.version>4.0.5</rt.version>
     </properties>
 
     <modules>
